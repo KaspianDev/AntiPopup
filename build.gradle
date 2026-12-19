@@ -20,7 +20,7 @@ tasks {
 
 allprojects {
     group = "com.github.kaspiandev.antipopup"
-    version = "13.3"
+    version = "13.4"
 
     repositories {
         mavenCentral()

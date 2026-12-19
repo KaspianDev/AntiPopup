@@ -21,6 +21,7 @@ import com.github.kaspiandev.antipopup.nms.v1_21_11.PlayerInjector_v1_21_11;
 import com.github.kaspiandev.antipopup.nms.v26_1.PlayerInjector_v26_1;
 import com.github.kaspiandev.antipopup.nms.v26_2.PlayerInjector_v26_2;
 import com.github.kaspiandev.antipopup.nms.v26_3.PlayerInjector_v26_3;
+import com.github.kaspiandev.antipopup.nms.v26_4.PlayerInjector_v26_4;
 import com.github.kaspiandev.antipopup.spigot.api.Api;
 import com.github.kaspiandev.antipopup.spigot.hook.HookManager;
 import com.github.kaspiandev.antipopup.spigot.hook.viaversion.ViaVersionHook;
@@ -128,6 +129,7 @@ public final class AntiPopup extends JavaPlugin {
         if (config.isBlockChatReports()) {
             if (!config.isExperimentalMode()) {
                 PlayerListener playerListener = switch (serverManager.getVersion()) {
+                    case V_26_4, V_26_4_1 -> new PlayerListener(new PlayerInjector_v26_4());
                     case V_26_3 -> new PlayerListener(new PlayerInjector_v26_3());
                     case V_26_2 -> new PlayerListener(new PlayerInjector_v26_2());
                     case V_26_1, V_26_1_1, V_26_1_2 -> new PlayerListener(new PlayerInjector_v26_1());
